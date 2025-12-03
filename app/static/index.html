@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Course & Grade Manager</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f5f5f5;
+    }
+    h1, h2 {
+      margin-bottom: 8px;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 6px;
+      margin: 4px 0;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      text-align: left;
+    }
+    th {
+      background: #eee;
+    }
+    #app-section {
+      display: none; /* hidden until login */
+    }
+    .small {
+      font-size: 0.9em;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>Student Course & Grade Manager</h1>
+
+  <!-- LOGIN -->
+  <div class="card" id="login-section">
+    <h2>Login</h2>
+    <p class="small">You can register a new user or login with an existing one.</p>
+    <label>Username:</label><br>
+    <input type="text" id="login-username" /><br>
+    <label>Password:</label><br>
+    <input type="password" id="login-password" /><br>
+    <button onclick="register()">Register</button>
+    <button onclick="login()">Login</button>
+    <p id="login-message" class="small"></p>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-section">
+    <!-- OVERALL GPA -->
+
+
+    <!-- COURSES -->
+    <div class="card">
+      <h2>Courses</h2>
+      <div>
+        <label>New Course Name:</label><br>
+        <input type="text" id="new-course-name" />
+        <button onclick="createCourse()">Add Course</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Course Name</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="courses-table-body">
+          <!-- filled by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>%</th>
+            <th>Value</th>
+            <th>Update</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody id="grades-table-body">
+          <!-- filled by JS -->
+        </tbody>
+      </table>
+    <!-- GRADES -->
+    <div class="card">
+      <h2>Grades for Course: <span id="selected-course-name">None</span></h2>
+      <p class="small">You can add any grade: midterm, final, quiz, project... with any percentage.</p>
+      <div style="margin-bottom: 10px;">
+        <label>Grade Type:</label><br>
+        <input type="text" id="grade-type" placeholder="e.g. midterm" /><br>
+        <label>Percentage (%):</label><br>
+        <input type="number" id="grade-percentage" placeholder="e.g. 40" /><br>
+        <label>Value (0-100):</label><br>
+        <input type="number" id="grade-value" placeholder="e.g. 85" /><br>
+        <button onclick="addGrade()">Add Grade</button>
+      </div>
+
+       <div class="card">
+      <h2>Overall GPA</h2>
+      <button onclick="loadOverallGpa()">Refresh GPA</button>
+      <div id="overall-gpa"></div>
+        </div>
+    </div>
+  </div>
+  <script src="/static/script.js"></script>
+</body>
+</html>
